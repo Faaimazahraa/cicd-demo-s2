@@ -37,3 +37,8 @@ jobs:
       - name: Nettoyer
         if: always()
         run: docker rm -f cicd-demo-s2-ci || true
+      - name: Construire l'image docker
+        run: |
+         docker build \
+          --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+          -t cicd-demo-s2:ci .
